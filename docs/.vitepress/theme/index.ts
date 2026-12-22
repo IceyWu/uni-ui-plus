@@ -17,7 +17,7 @@ export default {
   enhanceApp({ app }) {
     app.component('SvgImage', SvgImage)
     app.component('ExternalLink', ExternalLink)
-    app.provide(ID_INJECTION_KEY, { prefix: 100, current: 0 })
+    app.provide(ID_INJECTION_KEY, { current: 0, prefix: 100 })
     app.use(ElementPlus)
   },
   Layout() {

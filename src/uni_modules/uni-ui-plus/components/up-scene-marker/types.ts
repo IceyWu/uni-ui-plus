@@ -2,16 +2,16 @@ import type { ExtractPropTypes, PropType } from 'vue'
 import { baseProps } from '../../common/props.ts'
 
 export interface SceneMarker {
+  description?: string
   id: string
+  label?: string
   x: number
   y: number
-  label?: string
-  description?: string
 }
 
 export interface SceneMarkerSize {
-  width: number
   height: number
+  width: number
 }
 
 export type SceneMarkerTheme = 'light' | 'dark'
@@ -29,6 +29,4 @@ export const sceneMarkerProps = {
 
 export type SceneMarkerProps = ExtractPropTypes<typeof sceneMarkerProps>
 
-export interface SceneMarkerEmits {
-  (event: 'activate', marker: SceneMarker): void
-}
+export type SceneMarkerEmits = (event: 'activate', marker: SceneMarker) => void

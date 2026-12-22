@@ -51,10 +51,10 @@ export default defineConfig({
               statements: 70
             }
     },
-    server: { deps: { inline: ['vue-i18n'] } },
     environment: 'jsdom',
     globals: true,
     include: ['tests/**/*.test.ts'],
+    server: { deps: { inline: ['vue-i18n'] } },
     setupFiles: ['./tests/setup.ts']
   }
 })

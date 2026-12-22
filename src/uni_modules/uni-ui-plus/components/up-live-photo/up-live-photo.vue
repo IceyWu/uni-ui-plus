@@ -330,6 +330,8 @@
     emit('video-pause')
   }
 
+  let suppressTap = false
+
   function onInteractionStart(event: any) {
     if (props.displayOnly || pressTimer) {
       return
@@ -339,8 +341,10 @@
     touchStartX = touch?.clientX ?? touch?.pageX ?? 0
     touchStartY = touch?.clientY ?? touch?.pageY ?? 0
     touchMoved = false
+    suppressTap = false
     pressTimer = setTimeout(() => {
       pressTimer = null
+      suppressTap = true
       onLongPressStart()
     }, props.longPressDelay)
   }
@@ -358,6 +362,7 @@
     }
 
     touchMoved = true
+    suppressTap = true
     if (pressTimer) {
       clearTimeout(pressTimer)
       pressTimer = null
@@ -387,13 +392,34 @@
     if (pressTimer) {
       clearTimeout(pressTimer)
       pressTimer = null
+      // #ifndef MP-WEIXIN
       emit('click', e)
+      // #endif
     } else {
       onLongPressEnd()
     }
   }
 
   // 图片事件转发
+  function onInteractionTap(event: Event) {
+    // The mini-program emits a native tap for actual short presses. Do not rely
+    // on a JS long-press timer still being pending when touchend reaches us.
+    // #ifdef MP-WEIXIN
+    if (!props.displayOnly && !suppressTap && !isPressed.value) {
+      emit('click', event)
+    }
+    // #endif
+  }
+
+  function onInteractionCancel(event: Event) {
+    suppressTap = true
+    if (pressTimer) {
+      clearTimeout(pressTimer)
+      pressTimer = null
+    }
+    onInteractionEnd(event)
+  }
+
   function onImageLoad(event: Event) {
     emit('load', event)
   }
@@ -523,7 +549,7 @@
     </view>
 
     <!-- 静音按钮 -->
-    <view class="up-live-photo__mute-btn" v-if="props.showMuteButton && !props.displayOnly" @touchstart.stop="toggleMute">
+    <view class="up-live-photo__mute-btn" v-if="props.showMuteButton && !props.displayOnly" @tap.stop @touchstart.stop="toggleMute">
       <image class="up-live-photo__mute-btn-img" :src="isMuted ? muteOnSvg : muteOffSvg" />
     </view>
 
@@ -533,7 +559,8 @@
       v-if="!props.displayOnly"
       :class="{ 'up-live-photo__interaction--pressing': isPressed }"
       @contextmenu.prevent
-      @touchcancel="onInteractionEnd"
+      @tap="onInteractionTap"
+      @touchcancel="onInteractionCancel"
       @touchend="onInteractionEnd"
       @touchmove="onInteractionMove"
       @touchstart="onInteractionStart"

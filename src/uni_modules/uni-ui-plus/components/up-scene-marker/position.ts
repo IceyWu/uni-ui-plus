@@ -6,9 +6,15 @@ function validSize(size: SceneMarkerSize) {
 
 export function markerPosition(marker: SceneMarker, image?: SceneMarkerSize, viewport?: SceneMarkerSize) {
   const { x, y } = marker
-  if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 1 || y < 0 || y > 1) return
-  if (!image && !viewport) return { x, y }
-  if (!image || !viewport || !validSize(image) || !validSize(viewport)) return
+  if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 1 || y < 0 || y > 1) {
+    return
+  }
+  if (!image && !viewport) {
+    return { x, y }
+  }
+  if (!image || !viewport || !validSize(image) || !validSize(viewport)) {
+    return
+  }
 
   const scale = Math.min(viewport.width / image.width, viewport.height / image.height)
   const width = image.width * scale

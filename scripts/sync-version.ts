@@ -5,16 +5,19 @@ const manifestPaths = ['src/uni_modules/uni-ui-plus/package.json', 'docs/package
 const manifestUrl = (path: string) => new URL(`../${path}`, import.meta.url)
 const readManifest = (path: string) => JSON.parse(readFileSync(manifestUrl(path), 'utf8'))
 const { version } = readManifest('package.json')
-if (typeof version !== 'string' || !version) throw new Error('Missing version in root package.json')
+if (typeof version !== 'string' || !version) {
+  throw new Error('Missing version in root package.json')
+}
 
-let mismatches = 0
+const mismatches: string[] = []
 for (const path of manifestPaths) {
   const manifest = readManifest(path)
-  if (manifest.version === version) continue
+  if (manifest.version === version) {
+    continue
+  }
 
   if (check) {
-    console.error(`${path}: expected ${version}, found ${manifest.version ?? '(missing)'}`)
-    mismatches++
+    mismatches.push(`${path}: expected ${version}, found ${manifest.version ?? '(missing)'}`)
   } else {
     manifest.version = version
     writeFileSync(manifestUrl(path), `${JSON.stringify(manifest, null, 2)}\n`)
@@ -26,19 +29,24 @@ const appPath = 'src/manifest.json'
 const appManifest = readFileSync(manifestUrl(appPath), 'utf8')
 const versionNamePattern = /^([ \t]*"versionName"[ \t]*:[ \t]*)"([^"\r\n]+)"(?=[ \t]*[,}])/gm
 const versionNames = [...appManifest.matchAll(versionNamePattern)]
-if (versionNames.length !== 1) throw new Error('Expected exactly one versionName in src/manifest.json')
+if (versionNames.length !== 1) {
+  throw new Error('Expected exactly one versionName in src/manifest.json')
+}
 
 const [, , versionName] = versionNames[0]
 if (versionName !== version) {
   if (check) {
-    console.error(`${appPath} versionName: expected ${version}, found ${versionName}`)
-    mismatches++
+    mismatches.push(`${appPath} versionName: expected ${version}, found ${versionName}`)
   } else {
-    writeFileSync(manifestUrl(appPath), appManifest.replace(versionNamePattern, (_, key) => key + JSON.stringify(version)))
+    writeFileSync(
+      manifestUrl(appPath),
+      appManifest.replace(versionNamePattern, (_, key) => key + JSON.stringify(version))
+    )
   }
 }
 
-if (mismatches) {
+if (mismatches.length > 0) {
+  console.error(mismatches.join('\n'))
   console.error('Run pnpm sync:version and commit the regenerated manifests.')
   process.exitCode = 1
 } else {

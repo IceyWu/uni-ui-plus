@@ -9,8 +9,10 @@ interface PreviewBase {
 }
 
 interface PreviewPhotoBase extends PreviewBase {
-  size?: SceneMarkerSize
+  fallbackSrc?: string
   markers?: readonly SceneMarker[]
+  placeholderSrc?: string
+  size?: SceneMarkerSize
 }
 
 export type MediaPreviewItem =
@@ -20,10 +22,10 @@ export type MediaPreviewItem =
 
 export const mediaPreviewProps = {
   ...baseProps,
-  modelValue: Boolean,
-  items: { type: Array as PropType<readonly MediaPreviewItem[]>, required: true },
-  index: { type: Number, default: 0 },
-  markerTheme: { type: String as PropType<SceneMarkerTheme>, default: 'dark' }
+  index: { default: 0, type: Number },
+  items: { required: true, type: Array as PropType<readonly MediaPreviewItem[]> },
+  markerTheme: { default: 'dark', type: String as PropType<SceneMarkerTheme> },
+  modelValue: Boolean
 } as const
 
 export type MediaPreviewProps = ExtractPropTypes<typeof mediaPreviewProps>

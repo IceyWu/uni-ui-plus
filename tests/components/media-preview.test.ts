@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { previewFrame, previewIndex, previewSwipe } from '../../src/uni_modules/uni-ui-plus/components/up-media-preview/geometry'
+import { previewFrame, previewIndex, previewSwipe, previewTopInset } from '../../src/uni_modules/uni-ui-plus/components/up-media-preview/geometry'
 
 describe('media preview', () => {
   it('clamps the active index and handles an empty list', () => {
@@ -9,8 +9,15 @@ describe('media preview', () => {
   })
 
   it('fits a portrait without using the surrounding letterbox', () => {
-    expect(previewFrame({ width: 200, height: 400 }, { width: 500, height: 300 })).toEqual({ width: 150, height: 300 })
-    expect(previewFrame({ width: 0, height: 400 }, { width: 500, height: 300 })).toBeUndefined()
+    expect(previewFrame({ height: 400, width: 200 }, { height: 300, width: 500 })).toEqual({ height: 300, width: 150 })
+    expect(previewFrame({ height: 400, width: 0 }, { height: 300, width: 500 })).toBeUndefined()
+  })
+
+  it('places the toolbar below the native menu and falls back when bounds are unavailable', () => {
+    expect(previewTopInset(91, 47)).toBe(91)
+    expect(previewTopInset(56, 24)).toBe(56)
+    expect(previewTopInset(0, 47)).toBe(91)
+    expect(previewTopInset(undefined, undefined)).toBe(68)
   })
 
   it('accepts short horizontal swipes but rejects scroll and long presses', () => {
