@@ -4,7 +4,7 @@ import './styles/vars.css'
 import './styles/custom.css'
 import './styles/scrollbar.scss'
 
-import ElementPlus from 'element-plus'
+import ElementPlus, { ID_INJECTION_KEY } from 'element-plus'
 import CustomFooter from './components/CustomFooter.vue'
 import ExternalLink from './components/ExternalLink.vue'
 import HomeStar from './components/HomeStar.vue'
@@ -17,6 +17,7 @@ export default {
   enhanceApp({ app }) {
     app.component('SvgImage', SvgImage)
     app.component('ExternalLink', ExternalLink)
+    app.provide(ID_INJECTION_KEY, { prefix: 100, current: 0 })
     app.use(ElementPlus)
   },
   Layout() {

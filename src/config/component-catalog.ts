@@ -57,6 +57,14 @@ const categories: CatalogCategory[] = [
         id: 'img'
       },
       {
+        docs: { 'en-US': 'SceneMarker', slug: 'scene-marker', 'zh-CN': 'SceneMarker 照片标记' },
+        id: 'sceneMarker'
+      },
+      {
+        docs: { 'en-US': 'MediaPreview', slug: 'media-preview', 'zh-CN': 'MediaPreview 媒体预览' },
+        id: 'mediaPreview'
+      },
+      {
         docs: { 'en-US': 'LivePhoto', slug: 'livephoto', 'zh-CN': 'LivePhoto 实况照片' },
         id: 'livephoto'
       },

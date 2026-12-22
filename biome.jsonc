@@ -108,7 +108,7 @@
   },
   "overrides": [
     {
-      "includes": ["tests/**", "vitest.config.ts"],
+      "includes": ["tests/**", "vitest.config.mts"],
       "linter": {
         "rules": {
           "suspicious": {}

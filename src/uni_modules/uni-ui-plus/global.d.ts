@@ -5,6 +5,8 @@ declare module 'vue' {
     UpImage: typeof import('./components/up-image/up-image.vue')['default']
     UpList: typeof import('./components/up-list/up-list.vue')['default']
     UpLivePhoto: typeof import('./components/up-live-photo/up-live-photo.vue')['default']
+    UpMediaPreview: typeof import('./components/up-media-preview/up-media-preview.vue')['default']
+    UpSceneMarker: typeof import('./components/up-scene-marker/up-scene-marker.vue')['default']
     UpSkeleton: typeof import('./components/up-skeleton/up-skeleton.vue')['default']
     UpSwiper: typeof import('./components/up-swiper/up-swiper.vue')['default']
     UpSwiperNav: typeof import('./components/up-swiper-nav/up-swiper-nav.vue')['default']

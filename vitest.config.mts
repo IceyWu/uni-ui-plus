@@ -28,7 +28,6 @@ export default defineConfig({
   },
   test: {
     coverage: {
-      all: false,
       exclude: [
         'node_modules/**',
         'tests/**',
@@ -52,9 +51,7 @@ export default defineConfig({
               statements: 70
             }
     },
-    deps: {
-      inline: ['vue-i18n']
-    },
+    server: { deps: { inline: ['vue-i18n'] } },
     environment: 'jsdom',
     globals: true,
     include: ['tests/**/*.test.ts'],

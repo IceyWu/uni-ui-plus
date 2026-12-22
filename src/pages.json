@@ -36,6 +36,16 @@
       "root": "subPages",
       "pages": [
         {
+          "path": "mediaPreview/Index",
+          "name": "media-preview",
+          "style": { "navigationBarTitleText": "MediaPreview" }
+        },
+        {
+          "path": "sceneMarker/Index",
+          "name": "scene-marker",
+          "style": { "navigationBarTitleText": "SceneMarker" }
+        },
+        {
           "path": "img/Index",
           "name": "img",
           "style": {

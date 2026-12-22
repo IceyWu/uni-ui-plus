@@ -56,6 +56,14 @@ export default defineConfig({
             },
 
             {
+              link: '/component/scene-marker',
+              text: 'SceneMarker 照片标记'
+            },
+            {
+              link: '/component/media-preview',
+              text: 'MediaPreview 媒体预览'
+            },
+            {
               link: '/component/img',
               text: 'Img 图片'
             },

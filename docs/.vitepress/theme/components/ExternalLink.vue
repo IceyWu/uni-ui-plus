@@ -30,7 +30,7 @@
 </script>
 
 <template>
-  <el-link style="text-decoration: none;font-size: 1.2em;" target="_blank" :href="href" :underline="false">
+  <el-link style="text-decoration: none;font-size: 1.2em;" target="_blank" :href="href" underline="never">
     <slot />
     <ExternalLinkIconComponent style="margin-left: 0.25em;"> </ExternalLinkIconComponent>
   </el-link>

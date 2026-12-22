@@ -1,0 +1,97 @@
+.up-scene-marker {
+  --marker-dot: rgba(38, 38, 38, 0.82);
+  --marker-dot-ring: rgba(255, 255, 255, 0.68);
+  --marker-label-background: rgba(255, 255, 255, 0.84);
+  --marker-label-color: #222;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.up-scene-marker--dark {
+  --marker-dot: rgba(255, 255, 255, 0.82);
+  --marker-dot-ring: rgba(0, 0, 0, 0.66);
+  --marker-label-background: rgba(23, 23, 23, 0.8);
+  --marker-label-color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .up-scene-marker:not(.up-scene-marker--light) {
+    --marker-dot: rgba(255, 255, 255, 0.82);
+    --marker-dot-ring: rgba(0, 0, 0, 0.66);
+    --marker-label-background: rgba(23, 23, 23, 0.8);
+    --marker-label-color: #fff;
+  }
+}
+
+.up-scene-marker__point {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.up-scene-marker__point::after {
+  border: 0;
+}
+
+.up-scene-marker__point {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  height: 36px;
+  transform: translate(-18px, -50%);
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.up-scene-marker__point--left {
+  flex-direction: row-reverse;
+  transform: translate(calc(-100% + 18px), -50%);
+}
+
+.up-scene-marker__hit {
+  display: flex;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+}
+
+.up-scene-marker__dot {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--marker-dot-ring);
+  border-radius: 50%;
+  background: var(--marker-dot);
+  background-clip: padding-box;
+  box-shadow: 0 0 0 2px var(--marker-dot-ring);
+}
+
+.up-scene-marker__label {
+  flex: 0 0 auto;
+  max-width: 104px;
+  margin-left: -7px;
+  overflow: hidden;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--marker-label-background);
+  color: var(--marker-label-color);
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.up-scene-marker__point--left .up-scene-marker__label {
+  margin-right: -7px;
+  margin-left: 0;
+}
